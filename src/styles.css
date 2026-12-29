@@ -290,9 +290,11 @@ html.text-lg { font-size: 118.75%; }
 .util-install:hover { background: #ffc94d; color: var(--deep); }
 
 /* ---------- Page transitions ---------- */
-.page-enter { animation: page-in 0.28s ease both; }
+/* fill-mode backwards (not both): a transform animation left "in effect" makes
+   Chrome trap position:fixed children (e.g. the dashboard viewer) inside it. */
+.page-enter { animation: page-in 0.28s ease backwards; }
 @keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.card-item { animation: page-in 0.4s ease both; }
+.card-item { animation: page-in 0.4s ease backwards; }
 
 /* ---------- Home help row ---------- */
 .help-row {
@@ -366,7 +368,7 @@ html.text-lg { font-size: 118.75%; }
   z-index: 900; width: min(640px, calc(100% - 24px));
   background: var(--gold); color: var(--deep); font-weight: 700;
   padding: 14px 18px; border-radius: 14px; box-shadow: 0 10px 30px rgba(42, 22, 80, 0.35);
-  animation: page-in 0.25s ease both;
+  animation: page-in 0.25s ease backwards;
 }
 .net-banner.net-ok { background: var(--deep); color: var(--gold); }
 
@@ -384,7 +386,7 @@ html.text-lg { font-size: 118.75%; }
 .sheet-backdrop {
   position: fixed; inset: 0; z-index: 1500; background: rgba(20, 10, 40, 0.55);
   display: flex; align-items: flex-end; justify-content: center; padding: 12px;
-  animation: page-in 0.2s ease both;
+  animation: page-in 0.2s ease backwards;
 }
 .sheet {
   width: min(520px, 100%); background: var(--white); border-radius: 22px;
