@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { LINKS } from "../config.js";
+import { DASHBOARD_PREVIEW, LINKS } from "../config.js";
 
 // Surveys open the Microsoft Form itself (not an embed): browsers partition
 // cache/cookies for embedded third-party pages, which made embedded Forms far
@@ -11,6 +12,14 @@ const CARDS = [
 ];
 
 export default function Home() {
+  // Warm the cache with the dashboard preview images once the page is idle,
+  // so opening the dashboard is instant.
+  useEffect(() => {
+    const warm = () => DASHBOARD_PREVIEW.forEach(({ src }) => { new Image().src = src; });
+    const id = window.requestIdleCallback ? requestIdleCallback(warm) : setTimeout(warm, 1500);
+    return () => (window.cancelIdleCallback ? cancelIdleCallback(id) : clearTimeout(id));
+  }, []);
+
   return (
     <div className="container">
       <h1 className="page-title">THRIVE Hub</h1>
