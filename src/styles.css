@@ -127,12 +127,6 @@ img { max-width: 100%; display: block; }
 .btn-gold { background: var(--gold); color: var(--deep); font-weight: 700; }
 .btn-gold:hover { background: #ffc94d; }
 
-.form-frame {
-  display: block; width: 100%; height: 80vh; min-height: 520px;
-  border: 0; border-radius: var(--radius); background: var(--white);
-  box-shadow: 0 4px 14px rgba(42, 22, 80, 0.12);
-}
-
 /* ---------- Dashboard ---------- */
 .dash-controls {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -233,25 +227,3 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
-
-/* ---------- Survey embed loading / fallback ---------- */
-.embed-help { margin: -6px 0 14px; font-size: 0.95rem; }
-.embed-help a { color: var(--purple); font-weight: 700; }
-.embed-help-alert {
-  background: var(--deep); color: var(--white);
-  padding: 12px 16px; border-radius: 12px; border-left: 6px solid var(--gold);
-}
-.embed-help-alert a { color: var(--gold); }
-.form-wrap { position: relative; }
-.form-loading {
-  position: absolute; inset: 0; z-index: 1;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  background: var(--white); border-radius: var(--radius);
-  color: var(--purple); font-weight: 500;
-}
-.spinner {
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 4px solid var(--lavender); border-top-color: var(--gold);
-  animation: spin 0.9s linear infinite;
-}
-@keyframes spin { to { transform: rotate(360deg); } }

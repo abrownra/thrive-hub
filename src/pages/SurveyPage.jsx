@@ -1,45 +1,19 @@
-import { useEffect, useState } from "react";
-import EmbedPage from "../components/EmbedPage.jsx";
-import { formEmbedUrl } from "../config.js";
+import { useEffect } from "react";
 
-// Embedded Microsoft Forms can be blocked or stall in some browsers
-// (Safari tracking prevention, blocked third-party cookies, signed-in work
-// accounts). The page always offers opening the form directly, shows a loading
-// state, and calls out the direct link if the embed is slow.
+// /survey-1 and /survey-2 are kept for old links and bookmarks: they send the
+// browser straight to the Microsoft Form (direct load is much faster than an
+// embed, which can't reuse the browser's cached Forms app or sign-in).
 export default function SurveyPage({ link }) {
-  const [loaded, setLoaded] = useState(false);
-  const [slow, setSlow] = useState(false);
-
   useEffect(() => {
-    const t = setTimeout(() => setSlow(true), 6000);
-    return () => clearTimeout(t);
-  }, []);
+    window.location.replace(link.url);
+  }, [link.url]);
 
   return (
-    <EmbedPage title={link.title} actionHref={link.url} actionLabel="Open in new tab">
-      <p className={`embed-help${slow && !loaded ? " embed-help-alert" : ""}`} role="status">
-        {slow && !loaded
-          ? "The form is taking a while to load here. "
-          : "Form blank or not loading? "}
-        <a href={link.url} target="_blank" rel="noopener noreferrer">
-          Open the survey directly
-        </a>
-        {" "}— it works on every device.
+    <div className="container">
+      <p className="intro" role="status">
+        Opening <strong>{link.title}</strong>…{" "}
+        <a href={link.url}>Continue if nothing happens</a>.
       </p>
-      <div className="form-wrap">
-        {!loaded && (
-          <div className="form-loading" aria-hidden="true">
-            <span className="spinner" />
-            Loading form…
-          </div>
-        )}
-        <iframe
-          className="form-frame"
-          src={formEmbedUrl(link.url)}
-          title={link.title}
-          onLoad={() => setLoaded(true)}
-        />
-      </div>
-    </EmbedPage>
+    </div>
   );
 }
