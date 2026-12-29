@@ -10,7 +10,9 @@
 export const LINKS = {
   registration: {
     title: "THRIVE Project Registration Form",
-    url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Y9ZWPxsUGES2bDJgM6uc4fo4JZTefpRPpIe2lBeh-AlUNENJTkNZUFpGM1I3REtBWE82NTJSSDVJOC4u",
+    url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Y9ZWPxsUGES2bDJgM6uc4Tibw2lE4lhChkhlPIsyaFdUNTY0OFJHTktWRDYwOFFDMkNZSkxYQzBTSSQlQCN0PWcu",
+    // Short link sent to residents (text/email/QR) so they can self-register.
+    shareUrl: "https://forms.cloud.microsoft/g/PtWW10tk9P",
   },
   survey1: {
     title: "THRIVE Project Pre/Post Survey",

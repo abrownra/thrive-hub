@@ -10,7 +10,7 @@ const readCount = (id) => {
   try { return Number(localStorage.getItem(countKey(id))) || 0; } catch { return 0; }
 };
 
-export default function SurveyPage({ id, link }) {
+export default function SurveyPage({ id, link, intro = null }) {
   const { t } = usePrefs();
   const [loaded, setLoaded] = useState(false);
   const [slow, setSlow] = useState(false);
@@ -48,6 +48,7 @@ export default function SurveyPage({ id, link }) {
 
   return (
     <EmbedPage title={link.title} actionHref={link.url} actionLabel={t.openNewTab}>
+      {intro}
       {slow && !loaded && (
         <p className="embed-help embed-help-alert" role="status">
           {t.slowForm}{" "}

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { DASHBOARD_PREVIEW, LINKS } from "../config.js";
 import { usePrefs } from "../prefs.jsx";
+import { ShareButton } from "../components/ShareSignup.jsx";
 
 export default function Home() {
   const { t } = usePrefs();
@@ -38,6 +39,10 @@ export default function Home() {
           </li>
         ))}
       </ul>
+      <div className="self-strip">
+        <p><strong>{t.selfHome}</strong></p>
+        <ShareButton />
+      </div>
       <nav className="help-row" aria-label={t.helpRow}>
         <span className="help-row-label">{t.helpRow}</span>
         <Link to="/help#tour">{t.helpTour}</Link>
