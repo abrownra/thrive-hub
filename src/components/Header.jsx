@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import UtilityBar from "./UtilityBar.jsx";
+import { usePrefs } from "../prefs.jsx";
 
 const PARTNERS = [
   ["Office of Community", "Wealth Building"],
@@ -7,8 +9,10 @@ const PARTNERS = [
 ];
 
 export default function Header() {
+  const { t } = usePrefs();
   return (
     <header className="header">
+      <UtilityBar />
       <div className="header-inner">
         <div className="brand">
           <Link to="/" className="brand-logo" aria-label="THRIVE Hub home">
@@ -21,7 +25,7 @@ export default function Header() {
           </p>
         </div>
         <div className="partners">
-          <p className="partners-label">A shared initiative of</p>
+          <p className="partners-label">{t.sharedInitiative}</p>
           <ul className="partners-list">
             {PARTNERS.map(([a, b]) => (
               <li key={a}>

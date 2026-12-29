@@ -268,3 +268,114 @@ img { max-width: 100%; display: block; }
   animation: spin 0.9s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Larger text preference ---------- */
+html.text-lg { font-size: 118.75%; }
+
+/* ---------- Utility bar ---------- */
+.util-bar { background: rgba(0, 0, 0, 0.22); border-bottom: 1px solid rgba(242, 181, 48, 0.25); }
+.util-inner {
+  max-width: 1280px; margin: 0 auto; padding: 2px 16px;
+  display: flex; justify-content: flex-end; align-items: center; gap: 4px; flex-wrap: wrap;
+}
+.util-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: var(--tap); min-width: var(--tap); justify-content: center; padding: 0 12px;
+  background: transparent; border: 0; border-radius: 999px;
+  color: var(--white); font: 500 0.85rem "Poppins", sans-serif; text-decoration: none; cursor: pointer;
+}
+.util-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--gold); }
+.util-btn[aria-pressed="true"] { color: var(--gold); }
+.util-install { color: var(--deep); background: var(--gold); font-weight: 700; }
+.util-install:hover { background: #ffc94d; color: var(--deep); }
+
+/* ---------- Page transitions ---------- */
+.page-enter { animation: page-in 0.28s ease both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.card-item { animation: page-in 0.4s ease both; }
+
+/* ---------- Home help row ---------- */
+.help-row {
+  margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+}
+.help-row-label { font-weight: 700; color: var(--deep); margin-right: 6px; }
+.help-row a {
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px;
+  border-radius: 999px; background: var(--white); color: var(--purple);
+  font-weight: 500; text-decoration: none; border: 2px solid transparent;
+}
+.help-row a:hover { border-color: var(--purple); }
+
+/* ---------- Help page ---------- */
+.help-section {
+  background: var(--white); border-radius: var(--radius); padding: 22px 24px; margin-top: 20px;
+  box-shadow: 0 4px 14px rgba(42, 22, 80, 0.08); scroll-margin-top: 16px;
+}
+.help-section h2 { margin: 0 0 12px; color: var(--purple); font-size: 1.25rem; }
+.help-section p { margin: 0 0 10px; }
+.tips { margin: 0; padding-left: 1.4em; display: grid; gap: 12px; }
+.tips li strong { display: block; color: var(--deep); }
+.script {
+  margin: 12px 0; padding: 16px 20px; border-left: 6px solid var(--gold);
+  background: var(--lavender); border-radius: 0 12px 12px 0; font-size: 1.05rem; line-height: 1.6;
+}
+.muted { color: #5b4f73; font-size: 0.92rem; }
+.install-steps { margin: 0 0 12px; padding-left: 1.2em; display: grid; gap: 8px; }
+.contact-card {
+  background: linear-gradient(135deg, var(--deep), var(--purple)); color: var(--white);
+  border-radius: var(--radius); padding: 22px 24px; border-bottom: 4px solid var(--gold);
+}
+.contact-card p { margin: 0; }
+.contact-name { color: var(--gold); font-weight: 700; font-size: 1.3rem; }
+.contact-role { font-weight: 500; }
+.contact-org { opacity: 0.9; font-size: 0.95rem; margin-bottom: 16px !important; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-card .btn:not(.btn-gold) { background: rgba(255, 255, 255, 0.12); color: var(--white); }
+.contact-card .btn { overflow-wrap: anywhere; }
+
+/* ---------- Next participant ---------- */
+.next-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 16px; }
+.btn-next { min-height: 52px; padding: 12px 26px; font-size: 1.05rem; transition: background 0.15s, transform 0.15s; }
+.btn-next.armed { background: var(--deep); color: var(--gold); animation: pulse 0.9s ease infinite alternate; }
+@keyframes pulse { to { transform: scale(1.03); } }
+.next-hint { margin: 0; flex: 1 1 260px; font-size: 0.92rem; color: #4a3d66; }
+.next-count { display: block; color: var(--purple); margin-top: 2px; }
+
+.celebrate {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: radial-gradient(120% 90% at 50% 40%, var(--purple), var(--deep) 75%);
+  border-radius: var(--radius); color: var(--white); text-align: center; padding: 20px;
+  animation: celebrate-in 2.2s ease both;
+}
+@keyframes celebrate-in {
+  0% { opacity: 0; } 10% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; }
+}
+.celebrate-title { margin: 6px 0 0; color: var(--gold); font-weight: 700; font-size: 1.4rem; }
+.celebrate-count { margin: 0; font-weight: 500; }
+
+.ladder { width: 56px; height: 102px; overflow: visible; }
+.ladder-rail { fill: var(--gold); transform-box: fill-box; transform-origin: 50% 100%; animation: rail-rise 0.4s cubic-bezier(.2,.8,.2,1) both; }
+.ladder-rung { fill: var(--gold); transform-box: fill-box; transform-origin: center; animation: rung-pop 0.3s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes rail-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes rung-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---------- Offline banner ---------- */
+.net-banner {
+  position: fixed; left: 0; right: 0; margin: 0 auto; bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 900; width: min(640px, calc(100% - 24px));
+  background: var(--gold); color: var(--deep); font-weight: 700;
+  padding: 14px 18px; border-radius: 14px; box-shadow: 0 10px 30px rgba(42, 22, 80, 0.35);
+  animation: page-in 0.25s ease both;
+}
+.net-banner.net-ok { background: var(--deep); color: var(--gold); }
+
+/* ---------- Footer help link ---------- */
+.footer-help { margin-top: 6px !important; }
+.footer-help a {
+  color: var(--gold); font-weight: 500; display: inline-flex; align-items: center; min-height: var(--tap);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .card-item, .celebrate, .ladder-rail, .ladder-rung, .btn-next.armed, .net-banner { animation: none !important; }
+}

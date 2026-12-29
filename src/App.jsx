@@ -2,26 +2,36 @@ import { useEffect } from "react";
 import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
+import OfflineBanner from "./components/OfflineBanner.jsx";
 import Home from "./pages/Home.jsx";
 import Survey1 from "./pages/Survey1.jsx";
 import Survey2 from "./pages/Survey2.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import Help from "./pages/Help.jsx";
+import { usePrefs } from "./prefs.jsx";
 
 function Layout() {
-  const { pathname } = useLocation();
-  // Braces matter: newer Chrome/Edge return a Promise from scrollTo, and React
-  // would call an implicitly returned value as the effect cleanup and crash.
+  const { pathname, hash } = useLocation();
+  const { t } = usePrefs();
+  // Braces matter: newer Chrome/Edge return a Promise from scrollTo/scrollIntoView,
+  // and React would call an implicitly returned value as the effect cleanup and crash.
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main">{t.skip}</a>
       <Header />
-      <main id="main" className="main">
+      <main id="main" className="main page-enter" key={pathname}>
         <Outlet />
       </main>
       <Footer />
+      <OfflineBanner />
     </>
   );
 }
@@ -34,6 +44,7 @@ export default function App() {
         <Route path="survey-1" element={<Survey1 />} />
         <Route path="survey-2" element={<Survey2 />} />
         <Route path="dashboard" element={<Dashboard />} />
+        <Route path="help" element={<Help />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

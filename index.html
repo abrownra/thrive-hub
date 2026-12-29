@@ -5,19 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="THRIVE Hub: surveys and dashboard for the THRIVE program, a shared initiative of OCWB, RRHA, and VDH." />
     <meta name="theme-color" content="#2A1650" />
-    <link rel="icon" type="image/svg+xml" href="/thrive-logo-purple.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="THRIVE" />
     <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/thrive-logo-white.svg" as="image" />
     <link rel="preconnect" href="https://forms.cloud.microsoft" />
     <title>THRIVE Hub</title>
     <script>
-      // Self-recovery: if a site file fails to load, reload once automatically;
-      // if the app hasn't drawn after 6s, offer a reload instead of a blank page.
       (function () {
+        var html = document.documentElement;
+        // Apply saved preferences before first paint (no flash).
+        try {
+          if (localStorage.getItem("thrive-lang") === "es") html.lang = "es";
+          if (localStorage.getItem("thrive-text") === "lg") html.classList.add("text-lg");
+        } catch (e) {}
+
+        // Splash: full animation on the first open of a session, then skipped.
+        var seen = false;
+        try { seen = sessionStorage.getItem("thrive-splash") === "1"; sessionStorage.setItem("thrive-splash", "1"); } catch (e) {}
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (seen) html.classList.add("splash-skip");
+        var MIN = seen ? 0 : reduce ? 500 : 1900;
+        window.__thriveDismissSplash = function () {
+          var wait = Math.max(0, MIN - performance.now());
+          setTimeout(function () {
+            var s = document.getElementById("splash");
+            if (!s) return;
+            s.classList.add("sp-hide");
+            setTimeout(function () { s.remove(); }, 500);
+          }, wait);
+        };
+
+        // Self-recovery: if a site file fails to load, reload once automatically;
+        // if the app hasn't drawn after 6s, offer a reload instead of a stuck screen.
         var KEY = "thrive-auto-reload";
         function reloadOnce() {
-          if (!sessionStorage.getItem(KEY)) { sessionStorage.setItem(KEY, "1"); location.reload(); }
+          try {
+            if (!sessionStorage.getItem(KEY)) { sessionStorage.setItem(KEY, "1"); location.reload(); }
+          } catch (e) {}
         }
         window.addEventListener("error", function (e) {
           var t = e.target;
@@ -25,24 +57,54 @@
         }, true);
         setTimeout(function () {
           if (window.__thriveReady) return;
-          var m = document.querySelector(".boot-msg");
-          if (m) m.innerHTML = 'Still loading… <a href="" style="color:#4b2a8a;font-weight:700">Tap to reload</a>';
+          html.classList.remove("splash-skip");
+          var m = document.querySelector(".sp-msg");
+          if (m) m.innerHTML = 'Still loading… <a href="">Tap to reload</a>';
         }, 6000);
       })();
     </script>
     <style>
-      /* Paints instantly, before any JS/CSS file arrives. React replaces #root. */
       html, body { margin: 0; background: #f1eef8; }
-      .boot-bar { height: 96px; background: linear-gradient(90deg, #2a1650, #4b2a8a); border-bottom: 4px solid #f2b530; display: flex; align-items: center; padding: 0 24px; }
-      .boot-bar img { height: 40px; width: auto; }
-      .boot-msg { font: 500 1rem system-ui, sans-serif; color: #4b2a8a; padding: 28px 24px; }
+      #splash {
+        position: fixed; inset: 0; z-index: 2000;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+        background: radial-gradient(120% 90% at 50% 40%, #4b2a8a 0%, #2a1650 70%);
+        color: #f2b530; font-family: system-ui, sans-serif; text-align: center; padding: 24px;
+        transition: opacity 0.45s ease, transform 0.45s ease;
+      }
+      .splash-skip #splash { display: none; }
+      #splash.sp-hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
+      .sp-ladder { width: 64px; height: 116px; overflow: visible; }
+      .sp-ladder .rail { fill: #f2b530; transform-box: fill-box; transform-origin: 50% 100%; animation: sp-rise 0.5s cubic-bezier(.2,.8,.2,1) both; }
+      .sp-ladder .rung { fill: #f2b530; transform-box: fill-box; transform-origin: center; animation: sp-rung 0.32s cubic-bezier(.3,1.6,.5,1) both; }
+      .sp-logo { width: min(320px, 70vw); height: auto; animation: sp-fade 0.6s ease 1.05s both; }
+      .sp-tag { margin: 0; font-size: 0.85rem; letter-spacing: 0.04em; animation: sp-fade 0.6s ease 1.3s both; }
+      .sp-msg { margin: 0; min-height: 1.4em; color: #fff; font-size: 0.95rem; }
+      .sp-msg a { color: #f2b530; font-weight: 700; }
+      @keyframes sp-rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+      @keyframes sp-rung { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      @keyframes sp-fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        #splash *, #splash { animation: none !important; transition: none !important; }
+      }
+      .boot-bar { height: 96px; background: linear-gradient(90deg, #2a1650, #4b2a8a); border-bottom: 4px solid #f2b530; }
     </style>
   </head>
   <body>
-    <div id="root">
-      <div class="boot-bar"><img src="/thrive-logo-white.svg" alt="THRIVE" /></div>
-      <p class="boot-msg">Loading THRIVE Hub…</p>
+    <div id="splash" aria-hidden="true">
+      <svg class="sp-ladder" viewBox="0 0 64 116">
+        <rect class="rail" x="0" y="0" width="11" height="116" rx="2" />
+        <rect class="rail" x="53" y="0" width="11" height="116" rx="2" style="animation-delay:.08s" />
+        <rect class="rung" x="11" y="94" width="42" height="9" rx="2" style="animation-delay:.45s" />
+        <rect class="rung" x="11" y="70" width="42" height="9" rx="2" style="animation-delay:.6s" />
+        <rect class="rung" x="11" y="46" width="42" height="9" rx="2" style="animation-delay:.75s" />
+        <rect class="rung" x="11" y="22" width="42" height="9" rx="2" style="animation-delay:.9s" />
+      </svg>
+      <img class="sp-logo" src="/thrive-logo-white.svg" alt="" />
+      <p class="sp-tag">Training · Housing · Resources · Income · Vision · Employment</p>
+      <p class="sp-msg"></p>
     </div>
+    <div id="root"><div class="boot-bar"></div></div>
     <noscript><p style="padding:24px;font-family:sans-serif">THRIVE Hub needs JavaScript turned on.</p></noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>

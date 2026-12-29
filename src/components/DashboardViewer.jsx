@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import DashboardFrame, { PreviewTabs } from "./DashboardFrame.jsx";
+import { usePrefs } from "../prefs.jsx";
 
 const isPortrait = () => window.innerHeight > window.innerWidth;
 
@@ -8,6 +9,7 @@ const isPortrait = () => window.innerHeight > window.innerWidth;
 // held upright, the 16:9 stage is rotated 90° so the report fills the screen
 // sideways; turning the phone then reads it naturally.
 export default function DashboardViewer({ page, onPage, onClose }) {
+  const { t } = usePrefs();
   const [portrait, setPortrait] = useState(isPortrait);
   const enteredFullscreen = useRef(false);
   const closeBtn = useRef(null);
@@ -53,11 +55,11 @@ export default function DashboardViewer({ page, onPage, onClose }) {
   }, [onClose]);
 
   return (
-    <div className="viewer" role="dialog" aria-modal="true" aria-label="THRIVE Dashboard, full screen">
+    <div className="viewer" role="dialog" aria-modal="true" aria-label={t.dashTitle}>
       <div className={`viewer-stage${portrait ? " rotated" : ""}`}>
         <div className="viewer-bar">
           <PreviewTabs page={page} onPage={onPage} />
-          <button ref={closeBtn} type="button" className="viewer-close" onClick={onClose} aria-label="Close full screen dashboard">
+          <button ref={closeBtn} type="button" className="viewer-close" onClick={onClose} aria-label={t.closeViewer}>
             ✕
           </button>
         </div>
