@@ -1,19 +1,40 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import EmbedPage from "../components/EmbedPage.jsx";
+import { formEmbedUrl } from "../config.js";
 
-// /survey-1 and /survey-2 are kept for old links and bookmarks: they send the
-// browser straight to the Microsoft Form (direct load is much faster than an
-// embed, which can't reuse the browser's cached Forms app or sign-in).
+// Embedded Microsoft Form with a loading state; if it hasn't loaded after 6s,
+// point to the direct link (the "Open in new tab" button is always available).
 export default function SurveyPage({ link }) {
+  const [loaded, setLoaded] = useState(false);
+  const [slow, setSlow] = useState(false);
+
   useEffect(() => {
-    window.location.replace(link.url);
-  }, [link.url]);
+    const t = setTimeout(() => setSlow(true), 6000);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
-    <div className="container">
-      <p className="intro" role="status">
-        Opening <strong>{link.title}</strong>…{" "}
-        <a href={link.url}>Continue if nothing happens</a>.
-      </p>
-    </div>
+    <EmbedPage title={link.title} actionHref={link.url} actionLabel="Open in new tab">
+      {slow && !loaded && (
+        <p className="embed-help embed-help-alert" role="status">
+          The form is taking a while to load.{" "}
+          <a href={link.url} target="_blank" rel="noopener noreferrer">Open it directly</a>.
+        </p>
+      )}
+      <div className="form-wrap">
+        {!loaded && (
+          <div className="form-loading" aria-hidden="true">
+            <span className="spinner" />
+            Loading form…
+          </div>
+        )}
+        <iframe
+          className="form-frame"
+          src={formEmbedUrl(link.url)}
+          title={link.title}
+          onLoad={() => setLoaded(true)}
+        />
+      </div>
+    </EmbedPage>
   );
 }

@@ -9,7 +9,11 @@ import Dashboard from "./pages/Dashboard.jsx";
 
 function Layout() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  // Braces matter: newer Chrome/Edge return a Promise from scrollTo, and React
+  // would call an implicitly returned value as the effect cleanup and crash.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>

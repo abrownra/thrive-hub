@@ -1,8 +1,7 @@
 // All embed URLs live here. Swap a URL and the matching page updates.
-// Surveys open directly (not embedded) for speed; /survey-1 and /survey-2 redirect.
 //
 // Microsoft Forms: form must allow "Anyone can respond". `url` is the response
-// page (opened directly, not embedded).
+// page; the embed version (&embed=true) is derived automatically.
 //
 // Power BI: paste the "Publish to web" (public) URL. Only publish an aggregated
 // report with no names or individual rows. While `url` is empty, the dashboard
@@ -29,3 +28,6 @@ export const DASHBOARD_PREVIEW = [
   { label: "Services", src: "/dashboard-preview/services.webp" },
   { label: "Arrears", src: "/dashboard-preview/arrears.webp" },
 ];
+
+export const formEmbedUrl = (url) =>
+  url + (url.includes("?") ? "&" : "?") + "embed=true";
