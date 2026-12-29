@@ -3,6 +3,7 @@ import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import OfflineBanner from "./components/OfflineBanner.jsx";
+import IosInstallSheet from "./components/IosInstallSheet.jsx";
 import Home from "./pages/Home.jsx";
 import Survey1 from "./pages/Survey1.jsx";
 import Survey2 from "./pages/Survey2.jsx";
@@ -32,6 +33,7 @@ function Layout() {
       </main>
       <Footer />
       <OfflineBanner />
+      <IosInstallSheet />
     </>
   );
 }

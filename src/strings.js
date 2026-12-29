@@ -11,6 +11,15 @@ export const STRINGS = {
     textSmaller: "Standard text",
     install: "Install app",
     help: "Help",
+    iosTitle: "Install THRIVE on this iPhone or iPad",
+    iosSteps: [
+      "Tap the Share button in Safari's toolbar (the square with an arrow pointing up).",
+      "Scroll down and tap Add to Home Screen.",
+      "Tap Add. THRIVE will appear on your home screen like an app.",
+    ],
+    iosWhere: "On iPhone the Share button is at the bottom of the screen; on iPad it's at the top right.",
+    iosOtherBrowser: "Using Chrome on iPhone? Tap Share in the address bar, then Add to Home Screen.",
+    gotIt: "Got it",
 
     homeIntro: "One place for partner staff to open the THRIVE surveys and view the program dashboard.",
     card1: "Give at intake and again at exit.",
@@ -85,6 +94,15 @@ export const STRINGS = {
     textSmaller: "Texto estándar",
     install: "Instalar app",
     help: "Ayuda",
+    iosTitle: "Instale THRIVE en este iPhone o iPad",
+    iosSteps: [
+      "Toque el botón Compartir en la barra de Safari (el cuadrado con una flecha hacia arriba).",
+      "Desplácese hacia abajo y toque Agregar a inicio.",
+      "Toque Agregar. THRIVE aparecerá en su pantalla de inicio como una app.",
+    ],
+    iosWhere: "En iPhone el botón Compartir está en la parte inferior de la pantalla; en iPad, arriba a la derecha.",
+    iosOtherBrowser: "¿Usa Chrome en iPhone? Toque Compartir en la barra de direcciones y luego Agregar a inicio.",
+    gotIt: "Entendido",
 
     homeIntro: "Un solo lugar para que el personal de las organizaciones aliadas abra las encuestas de THRIVE y vea el tablero del programa.",
     card1: "Se aplica al ingresar y otra vez al salir del programa.",

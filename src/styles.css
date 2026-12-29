@@ -379,3 +379,22 @@ html.text-lg { font-size: 118.75%; }
 @media (prefers-reduced-motion: reduce) {
   .page-enter, .card-item, .celebrate, .ladder-rail, .ladder-rung, .btn-next.armed, .net-banner { animation: none !important; }
 }
+
+/* ---------- iOS install sheet ---------- */
+.sheet-backdrop {
+  position: fixed; inset: 0; z-index: 1500; background: rgba(20, 10, 40, 0.55);
+  display: flex; align-items: flex-end; justify-content: center; padding: 12px;
+  animation: page-in 0.2s ease both;
+}
+.sheet {
+  width: min(520px, 100%); background: var(--white); border-radius: 22px;
+  border-top: 6px solid var(--gold); padding: 24px 22px max(20px, env(safe-area-inset-bottom));
+  text-align: left; box-shadow: 0 -10px 40px rgba(42, 22, 80, 0.35);
+}
+@media (min-width: 768px) { .sheet-backdrop { align-items: center; } }
+.sheet-icon { border-radius: 16px; margin-bottom: 8px; }
+.sheet h2 { margin: 0 0 12px; color: var(--deep); font-size: 1.2rem; }
+.sheet-steps { margin: 0 0 12px; padding-left: 1.3em; display: grid; gap: 10px; }
+.share-icon { vertical-align: -5px; color: #0a7aff; }
+.sheet-note { margin: 0 0 8px; font-size: 0.9rem; color: #5b4f73; }
+.sheet-close { width: 100%; margin-top: 8px; }

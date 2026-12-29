@@ -4,6 +4,13 @@ import { STRINGS } from "./strings.js";
 // Per-device preferences (language, text size) + the PWA install prompt.
 const PrefsContext = createContext(null);
 
+// iPhone/iPad (iPadOS reports itself as a Mac with touch), not already installed.
+const isIOS = () =>
+  /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = () =>
+  window.matchMedia?.("(display-mode: standalone)").matches || navigator.standalone === true;
+
 const read = (key, fallback) => {
   try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
 };
@@ -15,6 +22,8 @@ export function PrefsProvider({ children }) {
   const [lang, setLang] = useState(() => (read("thrive-lang", "en") === "es" ? "es" : "en"));
   const [largeText, setLargeText] = useState(() => read("thrive-text", "") === "lg");
   const [installEvent, setInstallEvent] = useState(null);
+  const [iosHelpOpen, setIosHelpOpen] = useState(false);
+  const iosInstallable = isIOS() && !isStandalone();
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -41,11 +50,16 @@ export function PrefsProvider({ children }) {
   }, []);
 
   const install = useCallback(async () => {
-    if (!installEvent) return;
+    if (!installEvent) {
+      if (iosInstallable) setIosHelpOpen(true);
+      return;
+    }
     installEvent.prompt();
     await installEvent.userChoice.catch(() => {});
     setInstallEvent(null);
-  }, [installEvent]);
+  }, [installEvent, iosInstallable]);
+
+  const closeIosHelp = useCallback(() => setIosHelpOpen(false), []);
 
   const value = {
     lang,
@@ -53,8 +67,10 @@ export function PrefsProvider({ children }) {
     toggleLang: () => setLang((l) => (l === "en" ? "es" : "en")),
     largeText,
     toggleText: () => setLargeText((v) => !v),
-    canInstall: !!installEvent,
+    canInstall: !!installEvent || iosInstallable,
     install,
+    iosHelpOpen,
+    closeIosHelp,
   };
   return <PrefsContext.Provider value={value}>{children}</PrefsContext.Provider>;
 }
