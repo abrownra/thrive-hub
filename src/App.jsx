@@ -5,6 +5,7 @@ import Footer from "./components/Footer.jsx";
 import OfflineBanner from "./components/OfflineBanner.jsx";
 import IosInstallSheet from "./components/IosInstallSheet.jsx";
 import Home from "./pages/Home.jsx";
+import Registration from "./pages/Registration.jsx";
 import Survey1 from "./pages/Survey1.jsx";
 import Survey2 from "./pages/Survey2.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
@@ -43,6 +44,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="register" element={<Registration />} />
         <Route path="survey-1" element={<Survey1 />} />
         <Route path="survey-2" element={<Survey2 />} />
         <Route path="dashboard" element={<Dashboard />} />

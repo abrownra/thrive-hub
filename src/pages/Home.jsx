@@ -6,6 +6,7 @@ import { usePrefs } from "../prefs.jsx";
 export default function Home() {
   const { t } = usePrefs();
   const cards = [
+    { to: "/register", title: LINKS.registration.title, text: t.cardReg },
     { to: "/survey-1", title: LINKS.survey1.title, text: t.card1 },
     { to: "/survey-2", title: LINKS.survey2.title, text: t.card2 },
     { to: "/dashboard", title: t.dashTitle, text: t.cardDash },

@@ -8,6 +8,10 @@
 // page shows static preview images (public/dashboard-preview/).
 
 export const LINKS = {
+  registration: {
+    title: "THRIVE Project Registration Form",
+    url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Y9ZWPxsUGES2bDJgM6uc4fo4JZTefpRPpIe2lBeh-AlUNENJTkNZUFpGM1I3REtBWE82NTJSSDVJOC4u",
+  },
   survey1: {
     title: "THRIVE Project Pre/Post Survey",
     url: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Y9ZWPxsUGES2bDJgM6uc4Tibw2lE4lhChkhlPIsyaFdUMFNWQUdPTERRWjQ5NTlTVjBNMVlHN1FWSCQlQCN0PWcu",

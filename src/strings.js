@@ -21,7 +21,8 @@ export const STRINGS = {
     iosOtherBrowser: "Using Chrome on iPhone? Tap Share in the address bar, then Add to Home Screen.",
     gotIt: "Got it",
 
-    homeIntro: "One place for partner staff to open the THRIVE surveys and view the program dashboard.",
+    homeIntro: "One place for partner staff to register residents, give the THRIVE surveys, and view the program dashboard.",
+    cardReg: "Sign up a new resident for THRIVE. Start here.",
     card1: "Give at intake and again at exit.",
     card2: "Log services provided to RRHA participants.",
     cardDash: "Aggregated program results: jobs, services, and arrears.",
@@ -65,7 +66,7 @@ export const STRINGS = {
     helpTour: "Video tour",
     tipsTitle: "How to give a survey",
     tips: [
-      ["Pick the right form", "Pre/Post Survey: when a participant enters THRIVE and again when they exit. Service Form: each time you provide a service to an RRHA participant."],
+      ["Pick the right form", "Registration Form: first, to sign a resident up for THRIVE. Pre/Post Survey: when a participant enters THRIVE and again when they exit. Service Form: each time you provide a service to an RRHA participant."],
       ["Set up first", "Charge the tablet, connect to Wi-Fi, and find a quiet, private spot. Open the survey before the participant sits down."],
       ["Read questions as written", "Read each question word for word so answers are comparable across every partner organization. Repeat a question if asked, but don't rephrase it or suggest an answer."],
       ["Review, then submit", "Before tapping Submit, look over the answers with the participant. Wait for the confirmation screen."],
@@ -109,7 +110,8 @@ export const STRINGS = {
     iosOtherBrowser: "¿Usa Chrome en iPhone? Toque Compartir en la barra de direcciones y luego Agregar a inicio.",
     gotIt: "Entendido",
 
-    homeIntro: "Un solo lugar para que el personal de las organizaciones aliadas abra las encuestas de THRIVE y vea el tablero del programa.",
+    homeIntro: "Un solo lugar para que el personal de las organizaciones aliadas inscriba a residentes, aplique las encuestas de THRIVE y vea el tablero del programa.",
+    cardReg: "Inscriba a un nuevo residente en THRIVE. Empiece aquí.",
     card1: "Se aplica al ingresar y otra vez al salir del programa.",
     card2: "Registre los servicios brindados a participantes de RRHA.",
     cardDash: "Resultados agregados del programa: empleos, servicios y atrasos.",
@@ -153,7 +155,7 @@ export const STRINGS = {
     helpTour: "Video de recorrido",
     tipsTitle: "Cómo aplicar una encuesta",
     tips: [
-      ["Elija el formulario correcto", "Encuesta inicial/final: cuando el participante ingresa a THRIVE y otra vez cuando sale. Formulario de servicios: cada vez que brinde un servicio a un participante de RRHA."],
+      ["Elija el formulario correcto", "Formulario de inscripción: primero, para inscribir a un residente en THRIVE. Encuesta inicial/final: cuando el participante ingresa a THRIVE y otra vez cuando sale. Formulario de servicios: cada vez que brinde un servicio a un participante de RRHA."],
       ["Prepárese antes", "Cargue la tableta, conéctese al Wi-Fi y busque un lugar tranquilo y privado. Abra la encuesta antes de que llegue el participante."],
       ["Lea las preguntas tal como están", "Lea cada pregunta palabra por palabra para que las respuestas se puedan comparar entre todas las organizaciones. Repita una pregunta si se lo piden, pero no la cambie ni sugiera respuestas."],
       ["Revise y luego envíe", "Antes de tocar Enviar, revise las respuestas con el participante. Espere la pantalla de confirmación."],
