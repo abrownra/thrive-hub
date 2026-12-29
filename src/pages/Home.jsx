@@ -39,6 +39,7 @@ export default function Home() {
       </ul>
       <nav className="help-row" aria-label={t.helpRow}>
         <span className="help-row-label">{t.helpRow}</span>
+        <Link to="/help#tour">{t.helpTour}</Link>
         <Link to="/help#tips">{t.helpTips}</Link>
         <Link to="/help#privacy">{t.helpPrivacy}</Link>
         <Link to="/help#contact">{t.helpContact}</Link>

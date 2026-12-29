@@ -16,6 +16,27 @@ export default function Help() {
       <h1 className="page-title">{t.helpTitle}</h1>
       <p className="intro">{t.helpIntro}</p>
 
+      <section id="tour" className="help-section">
+        <h2>{t.tourTitle}</h2>
+        <p>{t.tourIntro}</p>
+        <div className="video-frame">
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster="/media/thrive-hub-tour-poster.webp"
+            aria-label={t.tourTitle}
+          >
+            <source src="/media/thrive-hub-tour.mp4" type="video/mp4" />
+            <a href="/media/thrive-hub-tour.mp4">{t.tourDownload}</a>
+          </video>
+        </div>
+        <p className="muted">
+          {t.tourNote}{" "}
+          <a href="/media/thrive-hub-tour.mp4" download="THRIVE Hub tour.mp4">{t.tourDownload}</a>
+        </p>
+      </section>
+
       <section id="tips" className="help-section">
         <h2>{t.tipsTitle}</h2>
         <ol className="tips">

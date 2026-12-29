@@ -58,6 +58,11 @@ export const STRINGS = {
 
     helpTitle: "Help & guidance",
     helpIntro: "Quick guidance for partner staff giving THRIVE surveys.",
+    tourTitle: "Watch the quick video tour (1½ min)",
+    tourIntro: "See everything THRIVE Hub does: surveys, Next participant, the dashboard, language and text options, and installing the app.",
+    tourNote: "Captions are in English. Great for onboarding new staff.",
+    tourDownload: "Download the video",
+    helpTour: "Video tour",
     tipsTitle: "How to give a survey",
     tips: [
       ["Pick the right form", "Pre/Post Survey: when a participant enters THRIVE and again when they exit. Service Form: each time you provide a service to an RRHA participant."],
@@ -141,6 +146,11 @@ export const STRINGS = {
 
     helpTitle: "Ayuda y orientación",
     helpIntro: "Orientación rápida para el personal que aplica las encuestas de THRIVE.",
+    tourTitle: "Vea el recorrido en video (1½ min)",
+    tourIntro: "Vea todo lo que hace THRIVE Hub: encuestas, Siguiente participante, el tablero, opciones de idioma y texto, e instalar la app.",
+    tourNote: "Los subtítulos están en inglés. Ideal para capacitar a personal nuevo.",
+    tourDownload: "Descargar el video",
+    helpTour: "Video de recorrido",
     tipsTitle: "Cómo aplicar una encuesta",
     tips: [
       ["Elija el formulario correcto", "Encuesta inicial/final: cuando el participante ingresa a THRIVE y otra vez cuando sale. Formulario de servicios: cada vez que brinde un servicio a un participante de RRHA."],
