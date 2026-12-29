@@ -11,6 +11,25 @@
     <link rel="preload" href="/thrive-logo-white.svg" as="image" />
     <link rel="preconnect" href="https://forms.cloud.microsoft" />
     <title>THRIVE Hub</title>
+    <script>
+      // Self-recovery: if a site file fails to load, reload once automatically;
+      // if the app hasn't drawn after 6s, offer a reload instead of a blank page.
+      (function () {
+        var KEY = "thrive-auto-reload";
+        function reloadOnce() {
+          if (!sessionStorage.getItem(KEY)) { sessionStorage.setItem(KEY, "1"); location.reload(); }
+        }
+        window.addEventListener("error", function (e) {
+          var t = e.target;
+          if (t && (t.tagName === "SCRIPT" || (t.tagName === "LINK" && t.rel === "stylesheet"))) reloadOnce();
+        }, true);
+        setTimeout(function () {
+          if (window.__thriveReady) return;
+          var m = document.querySelector(".boot-msg");
+          if (m) m.innerHTML = 'Still loading… <a href="" style="color:#4b2a8a;font-weight:700">Tap to reload</a>';
+        }, 6000);
+      })();
+    </script>
     <style>
       /* Paints instantly, before any JS/CSS file arrives. React replaces #root. */
       html, body { margin: 0; background: #f1eef8; }
